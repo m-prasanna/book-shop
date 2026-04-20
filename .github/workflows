@@ -1,0 +1,21 @@
+name: Bookshop CI Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+
+    - name: Build Book Service Image
+      run: docker build ./book-service --file ./book-service/Dockerfile -t book-service:latest
+
+    - name: Build Order Service Image
+      run: docker build ./order-service --file ./order-service/Dockerfile -t order-service:latest
